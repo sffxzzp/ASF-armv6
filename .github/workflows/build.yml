@@ -19,10 +19,10 @@ jobs:
           submodules: true
       - name: Build
         run: |
-          sed -i 's/set -eu/set -eu\n\napt update\napt install -y ca-certificates curl gnupg\nmkdir -p \/etc\/apt\/keyrings\ncurl -fsSL https:\/\/deb.nodesource.com\/gpgkey\/nodesource-repo.gpg.key | gpg --dearmor -o \/etc\/apt\/keyrings\/nodesource.gpg\necho "deb \[signed-by=\/etc\/apt\/keyrings\/nodesource.gpg\] https:\/\/deb.nodesource.com\/node_20.x nodistro main" | tee \/etc\/apt\/sources.list.d\/nodesource.list\napt update\napt install nodejs -y/g' cc.sh
+          sed -i 's/set -eu/set -eu\n\napt update\n.../g' cc.sh
           sed -i 's/-p:UseAppHost=false//g' cc.sh
-          sed -i 's/--no-self-contained/--self-contained/g' cc.sh
-          sed -i 's/\${os_type}-\${cpu_architecture}/linux-armv6/g' cc.sh
+          sed -i 's/--no-self-contained/--self-contained -p:RuntimeIdentifiers=linux-armv6 -p:RuntimeFrameworkVersion=11.0.2 -p:AppHostPackVersion=11.0.2/g' cc.sh
+          sed -i 's/${os_type}-${cpu_architecture}/linux-armv6/g' cc.sh
           docker run -w $(pwd) -v $(pwd):$(pwd) --rm sffxzzp/dotnet-armv6:11.0.0 ./cc.sh
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
